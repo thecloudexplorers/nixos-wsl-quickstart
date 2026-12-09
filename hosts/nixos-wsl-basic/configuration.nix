@@ -6,8 +6,6 @@
 # https://github.com/nix-community/NixOS-WSL
 
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
@@ -35,9 +33,21 @@
     "flakes"
   ];
 
-  # VSCode has an unfree license, so allow unfree packages
-  # (the modular host gets this from modules/common/nixpkgs)
+  # Allow unfree packages (the modular host gets this from
+  # modules/common/nixpkgs)
   nixpkgs.config.allowUnfree = true;
+
+  # Provides /lib64/ld-linux-x86-64.so.2 so the VSCode Remote-WSL server
+  # (a prebuilt Node.js binary dropped into ~/.vscode-server by Windows
+  # VSCode) can run inside this distro. Tracks nixos-unstable directly.
+  programs.nix-ld.enable = true;
+
+  environment = {
+    systemPackages = with pkgs; [
+      # wget is used by the VSCode remote server bootstrap
+      wget
+    ];
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -119,13 +129,13 @@
           # including it specifically here to demonstrate a
           # basic package without anything fancy like overrides
           bash
-          # VSCode as a plain package. Extensions and user settings are
-          # deliberately NOT configured here - install extensions
-          # imperatively in VSCode itself (Extensions view), and set
-          # your personal git identity via the CLI:
+          # VSCode is deliberately NOT installed in the image: it runs on
+          # Windows and connects via the Remote-WSL extension. The image
+          # only needs wget + nix-ld so the remote server can bootstrap
+          # (see the nix-ld and wget options further up in this file).
+          # Set your personal git identity via the CLI:
           #   git config --global user.name "Your Name"
           #   git config --global user.email "you@example.com"
-          vscode
         ];
 
       };

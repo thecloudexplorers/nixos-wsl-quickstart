@@ -40,23 +40,25 @@ Want to get started using Nix Flakes *in NixOS-WSL*? Here you go:
 
 - [https://nix-community.github.io/NixOS-WSL/how-to/nix-flakes.html](https://nix-community.github.io/NixOS-WSL/how-to/nix-flakes.html)
 
-## Additional steps for NixOS-WSL & running VSCode
+## Using VSCode from Windows (Remote-WSL)
 
-Would you like to run VSCode natively from NixOS-WSL? Perhaps you'd like a native Linux editing experience while still technically working on Windows. The repo installs the `vscode` package system-wide, with no extensions or user settings configured - install those imperatively in VSCode as you wish.
+The primary setup is to run VSCode **on Windows** and connect into the NixOS-WSL distro with the Remote-WSL extension. For that, the NixOS image does **not** need the `vscode` package at all - Windows VSCode installs its own server into `~/.vscode-server` inside the distro, and the `code` command still works from within WSL via Windows interop. This keeps the image smaller; the repo therefore does not install `vscode` in the image.
 
-> Tip: the modular host configuration in this repo sets `wsl.startMenuLaunchers = true;`, which automatically creates Windows Start Menu shortcuts for GUI applications installed into the default user's profile.
+On the Windows side:
 
-- Set the display scale for GUI apps
-  -  `echo -e >> ~/.bashrc "\nexport GDK_SCALE=2"`
-  -  `source ~/.bashrc`
--  [Set Fractional Scaling Support (in Windows)](https://github.com/microsoft/wslg/issues/23)
-   - Create the following file in Windows: %UserProfile%\.wslgconfig
-   - Add the following content to that file:
-    ``` config file
-    [system-distro-env]
-    WESTON_RDP_DEBUG_DESKTOP_SCALING_FACTOR=100
-    ```
+1. Install [VSCode for Windows](https://code.visualstudio.com/) (full Microsoft build - not Codium - if you want all Microsoft functionality).
+2. Install the `ms-vscode-remote.remote-wsl` extension in Windows VSCode. No extensions or settings are managed from the NixOS side - install whatever you need imperatively in VSCode.
+3. Open a folder in WSL via `File > Open Folder...` (WSL) or `code .` from the WSL shell.
 
-- After you now start VSCode, zoom out twice (Ctrl-) to fix your default zoom level.
-- Finally, create a shortcut in windows and add the following to the target field:
-  - `C:\Windows\System32\wsl.exe bash -c "export GDK_SCALE=2 && code"`
+On the NixOS-WSL side, this repo already provides what the remote server needs (see `modules/common/programs/nix-ld.nix` and the `wget` package):
+
+- `programs.nix-ld.enable = true;` - provides `/lib64/ld-linux-x86-64.so.2`, which the prebuilt Node.js binary of the remote server requires. nix-ld lives in nixpkgs itself, so it tracks `nixos-unstable` directly and does not lag behind specific VSCode server versions (unlike patch-based workarounds such as `nixos-vscode-server`, which need fixes per server release).
+- `wget` - used by the remote server bootstrap.
+
+See also the upstream docs: [NixOS-WSL - Setup VSCode Remote](https://nix-community.github.io/NixOS-WSL/how-to/vscode.html).
+
+> If you *do* want to run the VSCode GUI from inside WSL (via WSLg) instead of Remote-WSL, install the `vscode` package yourself (`nix-env -iA nixpkgs.vscode` or add it to `environment.systemPackages`). The modular host sets `wsl.startMenuLaunchers = true;`, which automatically creates Windows Start Menu shortcuts for GUI applications installed into the default user's profile. For display scaling of WSLg GUI apps, set `export GDK_SCALE=2` in `~/.bashrc` and create `%UserProfile%\.wslgconfig` on Windows with:
+> ``` config file
+> [system-distro-env]
+> WESTON_RDP_DEBUG_DESKTOP_SCALING_FACTOR=100
+> ```

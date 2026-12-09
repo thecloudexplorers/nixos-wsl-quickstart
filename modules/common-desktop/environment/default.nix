@@ -15,10 +15,12 @@
       # Version control
       git
 
-      # Editor: VSCode (not Codium) so all Microsoft functionality is
-      # available. No extensions or user settings are configured - install
-      # those imperatively in VSCode itself as you wish
-      vscode
+      # VSCode itself runs on Windows (Remote-WSL), so it is deliberately
+      # NOT installed in this image - that saves the whole editor closure.
+      # The Remote-WSL server that Windows VSCode drops into ~/.vscode-server
+      # needs wget to bootstrap and the dynamic loader from nix-ld (see
+      # modules/common/programs/nix-ld.nix)
+      wget
 
       # NixOS tooling
       mcp-nixos # MCP server for NixOS options, used by editor extensions
