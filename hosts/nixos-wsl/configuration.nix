@@ -6,9 +6,6 @@
 # https://github.com/nix-community/NixOS-WSL
 
 {
-  config,
-  lib,
-  pkgs,
   ...
 }:
 
@@ -24,10 +21,15 @@
   ];
 
   wsl.enable = true;
-  # I changed my username here, as per my
-  # own preference. Just follow the instructions for
-  # the default user here:
+  # Keep the default WSL user. Every fresh NixOS-WSL install already has
+  # the `nixos` user, so nothing needs to be renamed. If you do want a
+  # custom username, follow:
   # https://nix-community.github.io/NixOS-WSL/how-to/change-username.html
-  wsl.defaultUser = "mike";
+  wsl.defaultUser = "nixos";
+
+  # Automatically create Windows Start Menu shortcuts for GUI
+  # applications installed into the default user's profile,
+  # so you can launch them straight from Windows
+  wsl.startMenuLaunchers = true;
 
 }

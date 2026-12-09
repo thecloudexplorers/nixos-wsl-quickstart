@@ -1,5 +1,4 @@
 {
-  config,
   ...
 }:
 
@@ -10,7 +9,6 @@
     ./nixpkgs
     ./programs
     ./system
-    ./users
   ];
 
 }

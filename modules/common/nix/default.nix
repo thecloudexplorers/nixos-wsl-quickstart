@@ -21,7 +21,6 @@
       auto-optimise-store = true;
       allowed-users = [
         "@wheel"
-        "@nix-admin"
       ];
       download-buffer-size = 524288000; # Increase buffer size for better remote build performance
       experimental-features = [

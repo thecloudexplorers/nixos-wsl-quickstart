@@ -6,8 +6,6 @@
 # https://github.com/nix-community/NixOS-WSL
 
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
@@ -21,12 +19,45 @@
   # needed if you create configurations for other hosts
 
   # This needs to be enabled for the nixos-rebuild command to be
-  # instructued to include the required packages and config for WSL
+  # instructed to include the required packages and config for WSL
   wsl.enable = true;
   # The default user can be any user you prefer. Just ensure
-  # you follow the specific steps before you can this from the
+  # you follow the specific steps before you change this from the
   # default user, `nixos`
   wsl.defaultUser = "nixos";
+
+  # Enable flakes and the nix command, so you can immediately use
+  # `nixos-rebuild --flake ...` as described in the README
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  # Allow unfree packages (the modular host gets this from
+  # modules/common/nixpkgs)
+  nixpkgs.config.allowUnfree = true;
+
+  # Provides /lib64/ld-linux-x86-64.so.2 so the VSCode Remote-WSL server
+  # (a prebuilt Node.js binary dropped into ~/.vscode-server by Windows
+  # VSCode) can run inside this distro. Tracks nixos-unstable directly.
+  programs.nix-ld.enable = true;
+
+  environment = {
+    systemPackages = with pkgs; [
+      # wget is used by the VSCode remote server bootstrap
+      wget
+    ];
+  };
+
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It's perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://search.nixos.org/options).
+  # It tracks the release of the installed NixOS-WSL image (2611.x images
+  # are built from nixos-26.11), not the nixpkgs channel used in flake.nix
+  system.stateVersion = "26.11";
   
   # To get you familiar with NixOS Configurations, just learn that
   # you can change the hostname with the following options
@@ -98,26 +129,13 @@
           # including it specifically here to demonstrate a
           # basic package without anything fancy like overrides
           bash
-          # Using VSCode, with Codium override, as a demonstration
-          # of how packages work with extentions as well
-          (vscode-with-extensions.override {
-            vscode = vscodium;
-            vscodeExtensions = with vscode-extensions; [
-              # This extention will get you Nix support
-              # by default in VSCode/Codium
-              jnoortheen.nix-ide
-              # Further extensions added as example only,
-              # but feel free to pick any preferred
-              # packages part of your usual setup
-              redhat.vscode-yaml
-              yzhang.markdown-all-in-one
-              ms-python.python
-              ms-vscode.powershell
-              # Find the correct ID's from the VSCode
-              # marketplace here:
-              # https://marketplace.visualstudio.com/vscode
-            ];
-          })
+          # VSCode is deliberately NOT installed in the image: it runs on
+          # Windows and connects via the Remote-WSL extension. The image
+          # only needs wget + nix-ld so the remote server can bootstrap
+          # (see the nix-ld and wget options further up in this file).
+          # Set your personal git identity via the CLI:
+          #   git config --global user.name "Your Name"
+          #   git config --global user.email "you@example.com"
         ];
 
       };
