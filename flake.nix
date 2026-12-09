@@ -6,28 +6,33 @@
     # NOTE: Replace "nixos-YY.MM" with that which is in system.stateVersion
     # of your configuration. You can also use latter versions if you wish
     # to upgrade.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Load the community driven NixOS common definitions
-    nixos-common.url = "github:thecloudexplorers/nixos-common/main";
+    # (repo was renamed from nixos-common to nix-modules-catalog)
+    nixos-modules-catalog.url = "github:thecloudexplorers/nix-modules-catalog/main";
 
     # Enable the use of NixOS-WSL configurations in this flake
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
-
-    # Enable home-manager to be able to define user specific configurations
-    home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      # Keep the lib used by the NixOS-WSL module in sync with our nixpkgs
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Ensure loading of VS Code extentions directly from the config
+    # Enable home-manager to be able to define user specific configurations
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Ensure loading of VS Code extensions directly from the config
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions/master";
   };
 
-  outputs = inputs@{ 
+  outputs = inputs@{
     self,
     nixpkgs,
-    nixos-common,
+    nixos-modules-catalog,
     nixos-wsl,
     ...
   }:
@@ -40,13 +45,12 @@
         system = "x86_64-linux";
         specialArgs = { inherit (self) inputs outputs; };
         modules = [
-	        { config._module.args = { flake = self; }; }
           # Ensure the nixos-wsl module is loaded
           nixos-wsl.nixosModules.default
-          # Load nixos-common modules - this small example helps
+          # Load shared NixOS modules from the modules catalog - this small example helps
           # understand how nixos modules work within flakes
           # and is not required for your own flake
-          nixos-common.nixosModules.localization-en_nl
+          nixos-modules-catalog.nixosModules.localization-en_nl
           # Load the specific host configuration
           ./hosts/nixos-wsl-basic/configuration.nix
         ];
@@ -56,13 +60,12 @@
         system = "x86_64-linux";
         specialArgs = { inherit (self) inputs outputs; };
         modules = [
-	        { config._module.args = { flake = self; }; }
           # Ensure the nixos-wsl module is loaded
           nixos-wsl.nixosModules.default
-          # Load nixos-common modules - this small example helps
+          # Load shared NixOS modules from the modules catalog - this small example helps
           # understand how nixos modules work within flakes
           # and is not required for your own flake
-          nixos-common.nixosModules.localization-en_nl
+          nixos-modules-catalog.nixosModules.localization-en_nl
           # Load the specific host configuration
           ./hosts/nixos-wsl/configuration.nix
         ];

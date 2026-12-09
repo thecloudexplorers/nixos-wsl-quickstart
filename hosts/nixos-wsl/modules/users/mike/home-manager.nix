@@ -28,7 +28,7 @@
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home = {
     # This should be the same as your packages version (usually)
-    stateVersion = "25.05";
+    stateVersion = "26.11";
   };
   
 }

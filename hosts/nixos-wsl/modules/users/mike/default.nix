@@ -39,10 +39,11 @@ in
         description = "Mike";
         home = "/home/mike";
         group = "users";
-        # If you want to ensure your users have a default password
-        # this will do it. Free to change at any time using `passwd`
-        # from commandline and the initial password will not be
-        # re-inforced afterwards
+        # Sets the initial password so `sudo` works out of the box.
+        # CHANGE THIS to something unique before sharing/deploying -
+        # anyone knowing this value can sudo on a fresh install.
+        # After the first login you can change it any time using `passwd`
+        # and the initial password will not be re-inforced afterwards
         initialPassword = "ChangeMe01!";
         createHome = true;
         homeMode = "700";

@@ -21,12 +21,27 @@
   # needed if you create configurations for other hosts
 
   # This needs to be enabled for the nixos-rebuild command to be
-  # instructued to include the required packages and config for WSL
+  # instructed to include the required packages and config for WSL
   wsl.enable = true;
   # The default user can be any user you prefer. Just ensure
-  # you follow the specific steps before you can this from the
+  # you follow the specific steps before you change this from the
   # default user, `nixos`
   wsl.defaultUser = "nixos";
+
+  # Enable flakes and the nix command, so you can immediately use
+  # `nixos-rebuild --flake ...` as described in the README
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It's perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://search.nixos.org/options).
+  system.stateVersion = "26.11";
   
   # To get you familiar with NixOS Configurations, just learn that
   # you can change the hostname with the following options
@@ -99,7 +114,7 @@
           # basic package without anything fancy like overrides
           bash
           # Using VSCode, with Codium override, as a demonstration
-          # of how packages work with extentions as well
+          # of how packages work with extensions as well
           (vscode-with-extensions.override {
             vscode = vscodium;
             vscodeExtensions = with vscode-extensions; [

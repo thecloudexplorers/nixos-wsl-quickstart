@@ -30,4 +30,9 @@
   # https://nix-community.github.io/NixOS-WSL/how-to/change-username.html
   wsl.defaultUser = "mike";
 
+  # Automatically create Windows Start Menu shortcuts for GUI
+  # applications (like codium) installed for the default user,
+  # so you can launch them straight from Windows
+  wsl.startMenuLaunchers = true;
+
 }
