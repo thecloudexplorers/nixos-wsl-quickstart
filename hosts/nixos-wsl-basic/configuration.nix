@@ -35,12 +35,18 @@
     "flakes"
   ];
 
+  # VSCode has an unfree license, so allow unfree packages
+  # (the modular host gets this from modules/common/nixpkgs)
+  nixpkgs.config.allowUnfree = true;
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It's perfectly fine and recommended to leave
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://search.nixos.org/options).
+  # It tracks the release of the installed NixOS-WSL image (2611.x images
+  # are built from nixos-26.11), not the nixpkgs channel used in flake.nix
   system.stateVersion = "26.11";
   
   # To get you familiar with NixOS Configurations, just learn that
@@ -113,26 +119,13 @@
           # including it specifically here to demonstrate a
           # basic package without anything fancy like overrides
           bash
-          # Using VSCode, with Codium override, as a demonstration
-          # of how packages work with extensions as well
-          (vscode-with-extensions.override {
-            vscode = vscodium;
-            vscodeExtensions = with vscode-extensions; [
-              # This extention will get you Nix support
-              # by default in VSCode/Codium
-              jnoortheen.nix-ide
-              # Further extensions added as example only,
-              # but feel free to pick any preferred
-              # packages part of your usual setup
-              redhat.vscode-yaml
-              yzhang.markdown-all-in-one
-              ms-python.python
-              ms-vscode.powershell
-              # Find the correct ID's from the VSCode
-              # marketplace here:
-              # https://marketplace.visualstudio.com/vscode
-            ];
-          })
+          # VSCode as a plain package. Extensions and user settings are
+          # deliberately NOT configured here - install extensions
+          # imperatively in VSCode itself (Extensions view), and set
+          # your personal git identity via the CLI:
+          #   git config --global user.name "Your Name"
+          #   git config --global user.email "you@example.com"
+          vscode
         ];
 
       };

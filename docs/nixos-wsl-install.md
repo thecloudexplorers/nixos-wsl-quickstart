@@ -40,14 +40,14 @@ Want to get started using Nix Flakes *in NixOS-WSL*? Here you go:
 
 - [https://nix-community.github.io/NixOS-WSL/how-to/nix-flakes.html](https://nix-community.github.io/NixOS-WSL/how-to/nix-flakes.html)
 
-## Additional steps for NixOS-WSL & running VSCode / Codium
+## Additional steps for NixOS-WSL & running VSCode
 
-Would you like to run VSCode (or Codium) natively from NixOS-WSL? Perhaps you'd like to get a native Linux editing experience, while still technically working on Windows. The following configuration will allow you to do so *without* getting warnings for it, and with an automatic shortcut directly in Windows.
+Would you like to run VSCode natively from NixOS-WSL? Perhaps you'd like a native Linux editing experience while still technically working on Windows. The repo installs the `vscode` package system-wide, with no extensions or user settings configured - install those imperatively in VSCode as you wish.
 
-> Tip: the modular host configuration in this repo sets `wsl.startMenuLaunchers = true;`, which automatically creates Windows Start Menu shortcuts for GUI applications (like codium) installed for the default user. You only need the manual shortcut step below if you are not using that option.
+> Tip: the modular host configuration in this repo sets `wsl.startMenuLaunchers = true;`, which automatically creates Windows Start Menu shortcuts for GUI applications installed into the default user's profile.
 
-- Remove the WSL warning message
-  -  `echo -e >> ~/.bashrc "\nexport GDK_SCALE=2\nalias codium='DONT_PROMPT_WSL_INSTALL=1 codium'"`
+- Set the display scale for GUI apps
+  -  `echo -e >> ~/.bashrc "\nexport GDK_SCALE=2"`
   -  `source ~/.bashrc`
 -  [Set Fractional Scaling Support (in Windows)](https://github.com/microsoft/wslg/issues/23)
    - Create the following file in Windows: %UserProfile%\.wslgconfig
@@ -57,6 +57,6 @@ Would you like to run VSCode (or Codium) natively from NixOS-WSL? Perhaps you'd 
     WESTON_RDP_DEBUG_DESKTOP_SCALING_FACTOR=100
     ```
 
-- After you now start VSCode / Codium, zoom out twice (Ctrl-) to fix your default zoom level.
+- After you now start VSCode, zoom out twice (Ctrl-) to fix your default zoom level.
 - Finally, create a shortcut in windows and add the following to the target field:
-  - `C:\Windows\System32\wsl.exe bash -c "export GDK_SCALE=2 && DONT_PROMPT_WSL_INSTALL=1 codium"`
+  - `C:\Windows\System32\wsl.exe bash -c "export GDK_SCALE=2 && code"`

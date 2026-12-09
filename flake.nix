@@ -3,10 +3,13 @@
 
   # Load various input modules to ensure references to the required sources
   inputs = {
-    # NOTE: Replace "nixos-YY.MM" with that which is in system.stateVersion
-    # of your configuration. You can also use latter versions if you wish
-    # to upgrade.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # NOTE: nixos-unstable on purpose - this is a development/engineer
+    # environment, so dev tools should track the latest nixpkgs.
+    # This does NOT change system.stateVersion: that stays at the release
+    # of the installed NixOS-WSL image (see modules/common/system), not at
+    # the nixpkgs channel. If you instead want a stable channel, use
+    # "github:NixOS/nixpkgs/nixos-YY.MM" here.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Load the community driven NixOS common definitions
     # (repo was renamed from nixos-common to nix-modules-catalog)
@@ -19,31 +22,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Enable home-manager to be able to define user specific configurations
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Ensure loading of VS Code extensions directly from the config
-    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions/master";
+    # NOTE: no home-manager input on purpose - this quickstart is a generic
+    # system-level building block; user-level dotfiles are out of scope.
+    # VS Code extensions are used via nixpkgs' vendored `pkgs.vscode-extensions`
+    # set, so no separate nix-vscode-extensions input is needed either
   };
 
-  outputs = inputs@{
-    self,
+  outputs = {
     nixpkgs,
     nixos-modules-catalog,
     nixos-wsl,
     ...
   }:
-  
+
   {
     # Implement various configurations in one flake for modular declaration
     nixosConfigurations = {
       # Reference the following name as config during nixos-rebuild
       nixos-wsl-basic = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit (self) inputs outputs; };
         modules = [
           # Ensure the nixos-wsl module is loaded
           nixos-wsl.nixosModules.default
@@ -58,7 +55,6 @@
       # Reference the following name as config during nixos-rebuild
       nixos-wsl = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit (self) inputs outputs; };
         modules = [
           # Ensure the nixos-wsl module is loaded
           nixos-wsl.nixosModules.default
