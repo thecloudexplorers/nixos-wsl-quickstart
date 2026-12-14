@@ -1,11 +1,9 @@
-{
-    ...
-}:
+{ ... }:
 
 {
-    imports = [
-        ./git.nix
-        ./ssh-agent.nix
-    ];
+  imports = [
+    ./git.nix
+    ./ssh-agent.nix
+  ];
 
 }

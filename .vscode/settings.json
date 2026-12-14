@@ -77,5 +77,11 @@
   "powershell.codeFormatting.whitespaceAroundOperator": true,
   "powershell.codeFormatting.whitespaceBeforeOpenBrace": true,
   "powershell.codeFormatting.whitespaceBeforeOpenParen": true,
-  "powershell.codeFormatting.whitespaceInsideBrace": true
+  "powershell.codeFormatting.whitespaceInsideBrace": true,
+  "cSpell.words": [
+    "nix",
+    "nixos",
+    "nixpkgs",
+    "pkgs"
+  ]
 }

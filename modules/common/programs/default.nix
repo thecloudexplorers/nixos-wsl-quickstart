@@ -1,11 +1,9 @@
-{
-    ...
-}:
+{ ... }:
 
 {
-    imports = [
-        ./development
-        ./nix-ld.nix
-    ];
+  imports = [
+    ./development
+    ./nix-ld.nix
+  ];
 
 }

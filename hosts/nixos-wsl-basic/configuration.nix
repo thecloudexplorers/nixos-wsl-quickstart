@@ -5,10 +5,7 @@
 # NixOS-WSL specific options are documented on the NixOS-WSL repository:
 # https://github.com/nix-community/NixOS-WSL
 
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -58,7 +55,7 @@
   # It tracks the release of the installed NixOS-WSL image (2611.x images
   # are built from nixos-26.11), not the nixpkgs channel used in flake.nix
   system.stateVersion = "26.11";
-  
+
   # To get you familiar with NixOS Configurations, just learn that
   # you can change the hostname with the following options
   networking = {
@@ -73,7 +70,7 @@
   users = {
     # This ensures you can change the password of the users
     mutableUsers = true;
-    
+
     # You define user groups under `users.groups.*` as demonstrated
     # here with this option
     groups = {
@@ -111,7 +108,7 @@
         # exclusive, and the nixos build will remind you of that
         isSystemUser = false;
         isNormalUser = true;
-        
+
         # Add any number of additional groups you need. The `wheel`
         # group ensures your user can `sudo` for administrative
         # elevation

@@ -1,6 +1,4 @@
-{
-  ...
-}:
+{ ... }:
 
 {
   nix = {
@@ -16,7 +14,7 @@
         "02:30"
       ];
     };
-    
+
     settings = {
       auto-optimise-store = true;
       allowed-users = [
@@ -29,5 +27,5 @@
       ];
     };
   };
-  
+
 }
