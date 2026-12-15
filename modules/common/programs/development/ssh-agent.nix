@@ -1,14 +1,11 @@
-{
-    pkgs,
-    ...
-}:
+{ ... }:
 
 {
-    programs = {
-        ssh = {
-            enableAskPassword = true;
-            startAgent = true;
-        };
+  programs = {
+    ssh = {
+      enableAskPassword = true;
+      startAgent = true;
     };
+  };
 
 }

@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}:
+{ lib, ... }:
 
 {
   nixpkgs = {
@@ -11,5 +8,5 @@
       allowUnfree = true;
     };
   };
-  
+
 }

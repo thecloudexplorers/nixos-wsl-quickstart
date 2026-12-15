@@ -1,6 +1,4 @@
-{
-  ...
-}:
+{ ... }:
 
 {
   # This is the same networking option as
@@ -9,5 +7,5 @@
   networking = {
     hostName = "nixos-wsl";
   };
-  
+
 }

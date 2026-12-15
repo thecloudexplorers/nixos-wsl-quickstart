@@ -1,7 +1,4 @@
-{
-  config,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
@@ -10,7 +7,6 @@
     ./nixpkgs
     ./programs
     ./system
-    ./users
   ];
 
 }

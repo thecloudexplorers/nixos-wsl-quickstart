@@ -1,6 +1,6 @@
 # NixOS-WSL Quickstart
 
-If you're confortable with using Windows, don't intend to install a full blown Linux distro on your machine (yet), and would like to get a quick environment setup to experiment with NixOS... Look no further!
+If you're comfortable with using Windows, don't intend to install a full blown Linux distro on your machine (yet), and would like to get a quick environment setup to experiment with NixOS... Look no further!
 
 This repo is intended to help you quickly get setup with an initial NixOS-WSL installation, to explore NixOS from the comfort of Windows (if that is your main driver).
 
@@ -22,6 +22,7 @@ O.K., now how about that quickstart?
 - And finally, use the [flake in this repo](/flake.nix), [with the more modular configuration](/hosts/nixos-wsl/configuration.nix), to help accelerate your learning.
   - The flake references both the basic and the more modular configuration files.
   - Use the modular configuration by executing: `sudo nixos-rebuild --flake /path/to/flake#nixos-wsl`
+- The flake inputs are pinned in the committed `flake.lock`, so everyone gets the same versions. To deliberately upgrade, run `nix flake update` in this repo (from within the WSL distro) and commit the updated `flake.lock`.
 
 This repo is intended to quickly get you up to speed with NixOS.
 
